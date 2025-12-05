@@ -1,0 +1,21 @@
+﻿@model Student;
+<h1>Update Student</h1>
+
+
+<form asp-action="Edit" method="post" asp-route-id="@Model.Id" enctype="multipart/form-data">
+	Name: <input asp-for="Name" value="@Model.Name" /> <br />
+	Email : <input asp-for="Email" value="@Model.Email" /><br />
+	Mobile: <input asp-for="PhoneNumber" value="@Model.PhoneNumber" /><br />
+	Address: <input asp-for="Address" value="@Model.Address" /><br />
+	Course:
+	<select asp-for="CourseId" asp-items="ViewBag.CourseList">
+		<option value="">-- Select Course --</option>
+	</select>
+	<br />
+
+	Image: <input type="file" asp-for="image" /><br />
+
+	<input type="submit" value="Update" />
+</form>
+@* {{@Model.image}} *@
+<img src="~/images/@Model.image" alt="Alternate Text" height="200" width="auto" />
